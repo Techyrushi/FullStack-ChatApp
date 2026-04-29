@@ -1,0 +1,27 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: frontend-deployment
+  namespace: chat-app
+  labels:
+    app: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata: 
+      name: frontend
+      namespace: chat-app
+      labels:
+        app: frontend
+    spec:
+      containers:
+        - name: chatapp-frontend
+          image: techyrushi/chatapp-frontend
+          ports:
+            - containerPort: 80
+          env:
+          - name: NODE_ENV    
+            value: production
